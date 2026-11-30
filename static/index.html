@@ -326,7 +326,12 @@
       };
       const r = await fetch(url, opciones);
       const json = await r.json();
-      if (!r.ok) throw new Error(json.detail || "Error del servidor.");
+      if (!r.ok) {
+        // detail puede ser un texto o, si faltan datos, una lista de errores
+        const detalle = typeof json.detail === "string" ? json.detail
+          : "Datos no validos. Recarga la pagina (Ctrl + F5) o avisa al administrador.";
+        throw new Error(detalle);
+      }
       return json;
     }
 
