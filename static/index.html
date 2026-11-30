@@ -3,74 +3,268 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Agente</title>
+  <title>Mercado Universitario</title>
   <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
   <style>
     * { box-sizing: border-box; }
-    body { font-family: system-ui, sans-serif; max-width: 1000px; margin: 0 auto; padding: 16px; }
+    body { font-family: system-ui, sans-serif; margin: 0; padding: 16px; background: #fff; color: #000; }
+    .oculto { display: none !important; }
 
-    /* Titulo con el autor al lado, en letra muy pequena */
-    .encabezado { display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 12px; margin-bottom: 12px; }
-    .encabezado h2 { margin: 0; font-size: clamp(20px, 5vw, 28px); }
+    /* ===== Pantallas antes de iniciar sesion (centradas) ===== */
+    .pantalla { max-width: 560px; margin: 0 auto; text-align: center; padding-top: 4vh; }
+    .pantalla h1 { font-weight: 400; font-size: clamp(34px, 8vw, 56px); line-height: 1.3;
+                   max-width: 8.5em; margin: 0 auto; }
+    .pantalla h2 { font-weight: 400; font-size: clamp(26px, 6vw, 36px); margin: 0 0 6px; }
+    .subtitulo { font-size: 22px; margin: 16px 0 40px; }
+
+    /* Botones grandes con borde negro, uno debajo del otro */
+    .botones { display: flex; flex-direction: column; align-items: center; gap: 30px; width: 100%; }
+    .boton { width: min(330px, 100%); min-height: 70px; padding: 10px 16px;
+             border: 3px solid #000; background: #fff; color: #000;
+             font: inherit; font-size: 24px; cursor: pointer; }
+    .boton:hover { background: #f2f2f2; }
+
+    /* Formularios de los menus (iniciar sesion, registrarse, buscar, vender) */
+    form.menu { display: flex; flex-direction: column; align-items: center; gap: 14px; }
+    form.menu label { width: min(330px, 100%); text-align: left; font-size: 16px; }
+    form.menu input, form.menu select { width: 100%; margin-top: 4px; padding: 10px; font: inherit;
+                                        font-size: 17px; border: 2px solid #000; background: #fff; }
+
+    .aviso { min-height: 24px; margin: 8px 0 14px; font-size: 17px; }
+    .aviso.error { color: #b3261e; }
+    .aviso.ok { color: #1b6e2a; }
     .autor { color: #666; font-size: 10px; }
+    .pantalla .autor { display: block; margin-top: 50px; }
 
-    /* Computador: chat a la izquierda y leyenda a la derecha */
-    .contenedor { display: grid; grid-template-columns: 1fr 300px; gap: 16px; align-items: start; }
-    #chat { border: 1px solid #ccc; border-radius: 8px; height: 60vh; min-height: 280px; overflow-y: auto; padding: 12px; overflow-wrap: anywhere; }
+    /* ===== Panel despues de iniciar sesion ===== */
+    #panel { max-width: 1280px; margin: 0 auto; }
+    #panel h1 { font-weight: 400; font-size: clamp(26px, 4.4vw, 52px); text-align: center;
+                margin: 8px 0 14px; }
+    #panel .bienvenida { font-weight: 400; font-size: clamp(26px, 4vw, 48px); margin: 0 0 18px 2%; }
+    .columnas { display: grid; grid-template-columns: 300px minmax(0, 1fr) 260px; gap: 22px; align-items: start; }
+
+    /* Columna izquierda: el menu de la consola */
+    #menu { text-align: center; }
+    #menu h3 { font-weight: 400; font-size: 24px; margin: 0 0 14px; }
+    #menu .botones { gap: 24px; }
+    #menu .boton { width: 100%; max-width: 240px; min-height: 76px; font-size: 26px; }
+    #menu .boton.producto { min-height: 52px; font-size: 16px; }
+    #menu .boton.chico { min-height: 54px; font-size: 20px; }
+    #menu form.menu label { width: 100%; max-width: 280px; }
+    .detalle { text-align: left; display: inline-block; font-size: 16px; line-height: 1.6;
+               border: 3px solid #000; padding: 10px 14px; margin-bottom: 18px; }
+    .tabla { overflow-x: auto; margin-bottom: 18px; }
+    table { border-collapse: collapse; margin: 0 auto; font-size: 13px; }
+    th, td { border: 2px solid #000; padding: 4px 6px; white-space: nowrap; }
+
+    /* Columna central: el chat con el agente */
+    #chat { border: 1px solid #ccc; border-radius: 8px; height: 62vh; min-height: 300px;
+            overflow-y: auto; padding: 12px; overflow-wrap: anywhere; }
     .mensaje { margin: 8px 0; }
-    .usuario { text-align: right; color: #0a58ca; }
-    canvas { max-width: 100%; }
+    .mensaje.usuario { text-align: right; color: #0a58ca; }
+    #chat canvas { max-width: 100%; }
+    form.chat { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 8px; }
+    form.chat input { flex: 1 1 200px; min-width: 0; padding: 10px; font-size: 15px; }
+    form.chat button { padding: 10px 16px; font-size: 14px; cursor: pointer; }
+    .voz { font-size: 13px; }
 
-    form { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
-    input[type=text] { flex: 1 1 200px; min-width: 0; padding: 12px; font-size: 16px; }
-    button { padding: 12px 16px; font-size: 15px; cursor: pointer; }
-
+    /* Columna derecha: preguntas para probar */
     #leyenda { border: 1px solid #ccc; border-radius: 8px; padding: 12px; }
-    #leyenda h3 { margin: 0 0 8px; }
-    #leyenda h4 { margin: 14px 0 6px; font-size: 14px; }
-    .pregunta { display: block; width: 100%; text-align: left; margin-bottom: 6px; padding: 10px; font-size: 14px; }
+    #leyenda h3 { margin: 0 0 8px; font-size: 16px; }
+    #leyenda h4 { margin: 12px 0 6px; font-size: 13px; }
+    .pregunta { display: block; width: 100%; text-align: left; margin-bottom: 6px; padding: 8px;
+                font-size: 13px; cursor: pointer; }
 
-    /* Tableta y celular: todo en una columna */
-    @media (max-width: 800px) {
-      .contenedor { grid-template-columns: 1fr; }
-      #chat { height: 50vh; }
+    /* Tableta: menu arriba, chat y preguntas abajo */
+    @media (max-width: 1050px) {
+      .columnas { grid-template-columns: 280px minmax(0, 1fr); }
+      #leyenda { grid-column: 1 / -1; }
     }
-    /* Celular pequeno: los botones se reparten el ancho */
-    @media (max-width: 480px) {
+    /* Celular: todo en una columna */
+    @media (max-width: 700px) {
       body { padding: 10px; }
-      form button { flex: 1; }
+      .columnas { grid-template-columns: 1fr; }
+      #panel .bienvenida { text-align: center; margin-left: 0; }
+      #menu .boton { max-width: 330px; min-height: 60px; font-size: 22px; }
+      #chat { height: 50vh; }
     }
   </style>
 </head>
 <body>
-  <header class="encabezado">
-    <h2 id="titulo"></h2>
-    <span class="autor">Elaborado por: TB2 Grupo 1</span>
-  </header>
 
-  <div class="contenedor">
-    <main>
-      <div id="chat"></div>
-      <form id="formulario">
-        <input type="text" id="texto" autocomplete="off" placeholder="Escribe o pulsa Hablar">
-        <button type="button" id="boton-hablar">Hablar</button>
-        <button>Enviar</button>
-      </form>
-      <label><input type="checkbox" id="casilla-voz" checked> Respuesta en voz</label>
-      <span id="estado"></span>
-    </main>
-    <aside id="leyenda"></aside>
+  <!-- === MERCADO UNIVERSITARIO - SEGUNDA MANO === -->
+  <section class="pantalla" id="p-inicio">
+    <h1>agente del mercado universitario</h1>
+    <p class="subtitulo">iniciar como:</p>
+    <div class="aviso" id="m-inicio"></div>
+    <div class="botones">
+      <button class="boton" onclick="ir('login')">iniciar sesion</button>
+      <button class="boton" onclick="ir('registro')">registrarse</button>
+      <button class="boton" onclick="salir()">salir</button>
+    </div>
+    <span class="autor">Elaborado por: TB2 Grupo 1</span>
+  </section>
+
+  <!-- 1. Iniciar sesion -->
+  <section class="pantalla oculto" id="p-login">
+    <h2>iniciar sesion</h2>
+    <form class="menu" id="f-login">
+      <label>Correo institucional
+        <input type="email" name="correo" required autocomplete="email" placeholder="u202310100@upc.edu.pe">
+      </label>
+      <div class="aviso" id="m-login"></div>
+      <div class="botones">
+        <button class="boton">ingresar</button>
+        <button class="boton" type="button" onclick="ir('inicio')">regresar</button>
+      </div>
+    </form>
+  </section>
+
+  <!-- 2. Registrarse -->
+  <section class="pantalla oculto" id="p-registro">
+    <h2>registro de usuario</h2>
+    <form class="menu" id="f-registro">
+      <label>ID Estudiante (ej. U002) <input name="id_estudiante" required></label>
+      <label>Nombre completo <input name="nombre" required></label>
+      <label>Correo institucional <input type="email" name="correo" required></label>
+      <label>Carrera <input name="carrera" required></label>
+      <div class="aviso" id="m-registro"></div>
+      <div class="botones">
+        <button class="boton">registrarse</button>
+        <button class="boton" type="button" onclick="ir('inicio')">regresar</button>
+      </div>
+    </form>
+  </section>
+
+  <!-- ===== Panel: aparece despues de iniciar sesion ===== -->
+  <div id="panel" class="oculto">
+    <h1>MERCADO UNIVERSITARIO - SEGUNDA MANO</h1>
+    <h2 class="bienvenida" id="bienvenida"></h2>
+
+    <div class="columnas">
+      <!-- Izquierda: los menus de la consola -->
+      <div id="menu">
+
+        <!-- BIENVENIDO/A: Comprar / Vender / Historial / Cerrar sesion -->
+        <section class="seccion" id="s-usuario">
+          <div class="botones">
+            <button class="boton" onclick="ir('comprar')">comprar</button>
+            <button class="boton" onclick="ir('vender')">vender</button>
+            <button class="boton" onclick="verHistorial()">historial</button>
+            <button class="boton" onclick="cerrarSesion()">cerrar sesion</button>
+          </div>
+        </section>
+
+        <!-- --- MENU COMPRAR --- -->
+        <section class="seccion oculto" id="s-comprar">
+          <h3>menu comprar</h3>
+          <div class="botones">
+            <button class="boton chico" onclick="ir('categorias')">categorias</button>
+            <button class="boton chico" onclick="ir('buscar')">busqueda por ID</button>
+            <button class="boton chico" onclick="ir('usuario')">regresar</button>
+          </div>
+        </section>
+
+        <!-- --- CATEGORIAS --- -->
+        <section class="seccion oculto" id="s-categorias">
+          <h3>categorias</h3>
+          <div class="botones">
+            <button class="boton chico" onclick="verCategoria('Celulares')">celulares</button>
+            <button class="boton chico" onclick="verCategoria('Libros')">libros</button>
+            <button class="boton chico" onclick="verCategoria('Laptops')">laptops</button>
+            <button class="boton chico" onclick="ir('comprar')">regresar</button>
+          </div>
+        </section>
+
+        <!-- Articulos de una categoria -->
+        <section class="seccion oculto" id="s-lista">
+          <h3 id="titulo-lista"></h3>
+          <div class="botones" id="lista"></div>
+        </section>
+
+        <!-- Busqueda por ID -->
+        <section class="seccion oculto" id="s-buscar">
+          <h3>busqueda por ID</h3>
+          <form class="menu" id="f-buscar">
+            <label>ID del articulo (ej. P004) <input name="id_producto" required></label>
+            <div class="aviso" id="m-buscar"></div>
+            <div class="botones">
+              <button class="boton chico">buscar</button>
+              <button class="boton chico" type="button" onclick="ir('comprar')">regresar</button>
+            </div>
+          </form>
+        </section>
+
+        <!-- --- DETALLES DEL PRODUCTO --- -->
+        <section class="seccion oculto" id="s-detalle">
+          <h3>detalles del producto</h3>
+          <div class="detalle" id="detalle"></div>
+          <div class="aviso" id="m-detalle"></div>
+          <div class="botones">
+            <button class="boton chico" id="b-comprar" onclick="comprar()">comprar</button>
+            <button class="boton chico" onclick="regresarDeDetalle()">regresar</button>
+          </div>
+        </section>
+
+        <!-- --- PUBLICAR ARTICULO --- -->
+        <section class="seccion oculto" id="s-vender">
+          <h3>publicar articulo</h3>
+          <form class="menu" id="f-vender">
+            <label>Titulo del articulo <input name="titulo" required></label>
+            <label>Descripcion <input name="descripcion" required></label>
+            <label>Precio (S/.) <input name="precio" type="number" min="0.1" step="0.1" required></label>
+            <label>Categoria
+              <select name="categoria" required>
+                <option value="">-- seleccione --</option>
+                <option value="Celulares">1. Celulares</option>
+                <option value="Libros">2. Libros</option>
+                <option value="Laptops">3. Laptops</option>
+              </select>
+            </label>
+            <div class="aviso" id="m-vender"></div>
+            <div class="botones">
+              <button class="boton chico">publicar</button>
+              <button class="boton chico" type="button" onclick="ir('usuario')">regresar</button>
+            </div>
+          </form>
+        </section>
+
+        <!-- --- HISTORIAL DE TRANSACCIONES --- -->
+        <section class="seccion oculto" id="s-historial">
+          <h3>historial</h3>
+          <div class="tabla" id="historial"></div>
+          <div class="botones">
+            <button class="boton chico" onclick="ir('usuario')">regresar</button>
+          </div>
+        </section>
+      </div>
+
+      <!-- Centro: chat con el agente -->
+      <main>
+        <div id="chat"></div>
+        <form class="chat" id="f-chat">
+          <input type="text" id="texto" autocomplete="off" placeholder="Escribe o pulsa Hablar">
+          <button type="button" id="boton-hablar">Hablar</button>
+          <button>Enviar</button>
+        </form>
+        <label class="voz"><input type="checkbox" id="casilla-voz" checked> Respuesta en voz</label>
+        <span class="voz" id="estado"></span>
+      </main>
+
+      <!-- Derecha: preguntas para probar -->
+      <aside id="leyenda"></aside>
+    </div>
+    <p class="autor">Elaborado por: TB2 Grupo 1</p>
   </div>
 
   <script>
-    // ===== HAMP EXPLICA: LO UNICO QUE CAMBIA ENTRE PROYECTOS =====
-    const TITULO = "Agente del Mercado Universitario";
+    // ===== Preguntas de ejemplo para el agente =====
     const PREGUNTAS = {
       "Consultas": [
         "¿Cuantos productos estan disponibles?",
-        "Busca a Juan.",
+        "Busca laptops de menos de 3000 soles.",
         "¿Cuanto se ha vendido en total?",
-        "¿Que compras y ventas tiene Carlos Javier Perez?",
+        "¿Que compras y ventas tengo?",
         "Dame el detalle de la transaccion T001."
       ],
       "Graficos": [
@@ -78,36 +272,229 @@
         "Hazme un grafico de torta de los productos disponibles por categoria."
       ],
       "Registros": [
-        "Juan Perez quiere publicar un libro de Calculo I usado a 40 soles.",
-        "Carlos Javier Perez quiere comprar el producto P003."
+        "Quiero publicar un libro de Calculo I usado a 40 soles.",
+        "Quiero comprar el producto P004."
       ]
     };
-    // Cada pestana del navegador tiene su propia conversacion con el agente.
-    // crypto.randomUUID solo existe en https o localhost; desde otro dispositivo
-    // (http://IP-de-la-PC:8000) no existe, por eso se usa un numero al azar.
-    const SESION = (window.crypto && crypto.randomUUID)
-      ? crypto.randomUUID()
-      : Date.now() + "-" + Math.random().toString(16).slice(2);
-    // ===============================================
 
+    // El usuario que inicio sesion se guarda en esta pestana (sessionStorage),
+    // asi al recargar la pagina sigue con la sesion iniciada.
+    let usuario = null;
+    let sesionChat = nuevaSesion();
+    let productoActual = null;
+    let seccionAnterior = "comprar";   // a donde vuelve "regresar" desde el detalle
+    try { usuario = JSON.parse(sessionStorage.getItem("usuario")); } catch (e) { usuario = null; }
+
+    function nuevaSesion() {
+      // crypto.randomUUID solo existe en https o localhost
+      return (window.crypto && crypto.randomUUID)
+        ? crypto.randomUUID() : Date.now() + "-" + Math.random().toString(16).slice(2);
+    }
+
+    function guardarUsuario(u) {
+      usuario = u;
+      try {
+        if (u) sessionStorage.setItem("usuario", JSON.stringify(u));
+        else sessionStorage.removeItem("usuario");
+      } catch (e) { /* sin almacenamiento: la sesion dura hasta recargar */ }
+    }
+
+    // Muestra una pantalla (inicio, login, registro) o una seccion del panel
+    function ir(nombre) {
+      document.querySelectorAll(".aviso").forEach(m => { m.textContent = ""; m.className = "aviso"; });
+      const pantalla = document.getElementById("p-" + nombre);
+      document.querySelectorAll(".pantalla").forEach(p => p.classList.add("oculto"));
+      if (pantalla) {
+        document.getElementById("panel").classList.add("oculto");
+        pantalla.classList.remove("oculto");
+      } else {
+        document.getElementById("panel").classList.remove("oculto");
+        document.querySelectorAll(".seccion").forEach(s => s.classList.add("oculto"));
+        document.getElementById("s-" + nombre).classList.remove("oculto");
+      }
+    }
+
+    function mostrarAviso(id, texto, tipo) {
+      const m = document.getElementById(id);
+      m.textContent = texto;
+      m.className = "aviso " + (tipo || "");
+    }
+
+    // Llama a la API; si responde con error lanza el mensaje del servidor
+    async function api(url, datos) {
+      const opciones = datos === undefined ? {} : {
+        method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(datos)
+      };
+      const r = await fetch(url, opciones);
+      const json = await r.json();
+      if (!r.ok) throw new Error(json.detail || "Error del servidor.");
+      return json;
+    }
+
+    function datosDe(formulario) {
+      return Object.fromEntries(new FormData(formulario).entries());
+    }
+
+    // Abre el panel del usuario (despues de iniciar sesion)
+    function abrirPanel() {
+      document.getElementById("bienvenida").textContent = "bienvenido/a " + usuario.nombre;
+      cajaChat.innerHTML = "";
+      sesionChat = nuevaSesion();
+      agregarMensaje("Hola " + usuario.nombre + ", soy el asistente del mercado. Usa el menu o preguntame lo que necesites.", "agente");
+      ir("usuario");
+    }
+
+    // ===== Menu principal =====
+
+    // 1. Iniciar sesion
+    document.getElementById("f-login").onsubmit = async (e) => {
+      e.preventDefault();
+      try {
+        guardarUsuario(await api("/api/login", datosDe(e.target)));
+        e.target.reset();
+        abrirPanel();
+      } catch (error) { mostrarAviso("m-login", error.message, "error"); }
+    };
+
+    // 2. Registrarse (igual que la consola: vuelve al inicio para iniciar sesion)
+    document.getElementById("f-registro").onsubmit = async (e) => {
+      e.preventDefault();
+      try {
+        await api("/api/registro", datosDe(e.target));
+        e.target.reset();
+        ir("inicio");
+        mostrarAviso("m-inicio", "¡Registrado con exito! Ahora puede iniciar sesion.", "ok");
+      } catch (error) { mostrarAviso("m-registro", error.message, "error"); }
+    };
+
+    // 3. Salir
+    function salir() {
+      guardarUsuario(null);
+      mostrarAviso("m-inicio", "Saliendo del programa... ya puede cerrar esta pestana.", "ok");
+    }
+
+    function cerrarSesion() {
+      guardarUsuario(null);
+      if (window.speechSynthesis) speechSynthesis.cancel();
+      ir("inicio");
+    }
+
+    // ===== Comprar =====
+
+    // Categorias > lista de articulos
+    async function verCategoria(categoria) {
+      const productos = await api("/api/categoria/" + categoria);
+      const lista = document.getElementById("lista");
+      lista.innerHTML = "";
+      document.getElementById("titulo-lista").textContent = "articulos en " + categoria.toLowerCase();
+      if (productos.length === 0) {
+        const p = document.createElement("p");
+        p.textContent = "No hay articulos disponibles en esta categoria.";
+        lista.appendChild(p);
+      }
+      for (const prod of productos) {
+        const b = document.createElement("button");
+        b.className = "boton producto";
+        b.textContent = prod.titulo + " - S/." + prod.precio;
+        b.onclick = () => verDetalle(prod, "lista");
+        lista.appendChild(b);
+      }
+      const regresar = document.createElement("button");
+      regresar.className = "boton chico";
+      regresar.textContent = "regresar";
+      regresar.onclick = () => ir("categorias");
+      lista.appendChild(regresar);
+      ir("lista");
+    }
+
+    // Busqueda por ID
+    document.getElementById("f-buscar").onsubmit = async (e) => {
+      e.preventDefault();
+      try {
+        const prod = await api("/api/producto/" + encodeURIComponent(datosDe(e.target).id_producto.trim()));
+        e.target.reset();
+        verDetalle(prod, "buscar");
+      } catch (error) { mostrarAviso("m-buscar", error.message, "error"); }
+    };
+
+    // Detalles del producto
+    function verDetalle(prod, desde) {
+      productoActual = prod;
+      seccionAnterior = desde;
+      const d = document.getElementById("detalle");
+      d.innerHTML = "";
+      const filas = [["ID", prod.id_producto], ["Titulo", prod.titulo], ["Descripcion", prod.descripcion],
+                     ["Precio", "S/. " + prod.precio], ["Categoria", prod.categoria], ["ID Vendedor", prod.id_vendedor]];
+      for (const [nombre, valor] of filas) {
+        const linea = document.createElement("div");
+        const b = document.createElement("b");
+        b.textContent = nombre + ": ";
+        linea.append(b, valor);
+        d.appendChild(linea);
+      }
+      ir("detalle");
+      document.getElementById("b-comprar").classList.remove("oculto");
+    }
+
+    function regresarDeDetalle() {
+      if (seccionAnterior === "lista") verCategoria(productoActual.categoria);
+      else ir(seccionAnterior);
+    }
+
+    async function comprar() {
+      try {
+        const r = await api("/api/comprar", { id_estudiante: usuario.id_estudiante, id_producto: productoActual.id_producto });
+        mostrarAviso("m-detalle", r.mensaje + " (" + r.id_transaccion + ")", "ok");
+        document.getElementById("b-comprar").classList.add("oculto");
+      } catch (error) { mostrarAviso("m-detalle", error.message, "error"); }
+    }
+
+    // ===== Vender =====
+    document.getElementById("f-vender").onsubmit = async (e) => {
+      e.preventDefault();
+      try {
+        const r = await api("/api/publicar", { id_estudiante: usuario.id_estudiante, ...datosDe(e.target) });
+        e.target.reset();
+        mostrarAviso("m-vender", r.mensaje + " (" + r.id_producto + ")", "ok");
+      } catch (error) { mostrarAviso("m-vender", error.message, "error"); }
+    };
+
+    // ===== Historial =====
+    async function verHistorial() {
+      const filas = await api("/api/historial/" + usuario.id_estudiante);
+      const caja = document.getElementById("historial");
+      caja.innerHTML = "";
+      if (filas.length === 0) {
+        caja.textContent = "No tienes transacciones registradas.";
+      } else {
+        const tabla = document.createElement("table");
+        const titulos = ["ID", "Tipo", "Producto", "Fecha", "Monto"];
+        tabla.insertRow().append(...titulos.map(t => { const th = document.createElement("th"); th.textContent = t; return th; }));
+        for (const f of filas) {
+          const fila = tabla.insertRow();
+          for (const valor of [f.id_transaccion, f.tipo, f.id_producto, f.fecha, "S/." + f.monto]) {
+            fila.insertCell().textContent = valor;
+          }
+        }
+        caja.appendChild(tabla);
+      }
+      ir("historial");
+    }
+
+    // ===== Chat con el agente =====
     const cajaChat = document.getElementById("chat");
     const cajaTexto = document.getElementById("texto");
-    const formulario = document.getElementById("formulario");
     const botonHablar = document.getElementById("boton-hablar");
     const casillaVoz = document.getElementById("casilla-voz");
     const mensajeEstado = document.getElementById("estado");
     const leyenda = document.getElementById("leyenda");
 
-    document.title = TITULO;
-    document.getElementById("titulo").textContent = TITULO;
-
-    // Leyenda: una lista de botones; al pulsar uno se envia la pregunta
+    // Leyenda: al pulsar una pregunta se envia al agente
     leyenda.innerHTML = "<h3>Preguntas para probar</h3>";
     for (const grupo in PREGUNTAS) {
       const subtitulo = document.createElement("h4");
       subtitulo.textContent = grupo;
       leyenda.appendChild(subtitulo);
-
       for (const pregunta of PREGUNTAS[grupo]) {
         const boton = document.createElement("button");
         boton.type = "button";
@@ -118,7 +505,6 @@
       }
     }
 
-    // Agrega un mensaje al chat
     function agregarMensaje(texto, clase) {
       const mensaje = document.createElement("div");
       mensaje.className = "mensaje " + clase;
@@ -128,8 +514,8 @@
       return mensaje;
     }
 
-    // Dibuja un grafico con Chart.js
     function dibujarGrafico(grafico) {
+      if (!window.Chart) return;   // sin internet no carga Chart.js
       const lienzo = document.createElement("canvas");
       lienzo.style.maxHeight = "280px";
       cajaChat.appendChild(lienzo);
@@ -141,36 +527,32 @@
       cajaChat.scrollTop = cajaChat.scrollHeight;
     }
 
-    // Envia la pregunta al servidor (POST /chat) y muestra la respuesta
+    // Envia la pregunta al agente (POST /chat) con el usuario que inicio sesion
     async function enviar(texto) {
       texto = texto.trim();
       if (!texto) return;
-
       agregarMensaje(texto, "usuario");
-      const mensajeEspera = agregarMensaje("...", "agente");
+      const espera = agregarMensaje("...", "agente");
       try {
-        const respuestaHttp = await fetch("/chat", {
-          method: "POST",
-          headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({ texto, sesion: SESION })
+        const datos = await api("/chat", {
+          texto, sesion: sesionChat,
+          usuario: usuario ? `${usuario.nombre} (${usuario.id_estudiante})` : ""
         });
-        const datos = await respuestaHttp.json();
-        mensajeEspera.textContent = datos.respuesta || "(sin respuesta)";
+        espera.textContent = datos.respuesta || "(sin respuesta)";
         if (datos.grafico) dibujarGrafico(datos.grafico);
         leerEnVoz(datos.respuesta);
       } catch (error) {
-        mensajeEspera.textContent = "Error: " + error;
+        espera.textContent = "Error: " + error.message;
       }
     }
 
-    // Al enviar el formulario
-    formulario.onsubmit = (evento) => {
-      evento.preventDefault();
+    document.getElementById("f-chat").onsubmit = (e) => {
+      e.preventDefault();
       enviar(cajaTexto.value);
       cajaTexto.value = "";
     };
 
-    // Voz -> texto (solo en Edge, Chrome y Safari)
+    // Voz -> texto (Edge, Chrome y Safari). Requiere https o localhost.
     const ReconocimientoDeVoz = window.SpeechRecognition || window.webkitSpeechRecognition;
     if (!ReconocimientoDeVoz) {
       botonHablar.disabled = true;
@@ -178,26 +560,25 @@
     } else {
       const reconocedor = new ReconocimientoDeVoz();
       reconocedor.lang = "es-PE";
-      reconocedor.onresult = (resultado) => enviar(resultado.results[0][0].transcript);
+      reconocedor.onresult = (r) => enviar(r.results[0][0].transcript);
       reconocedor.onend = () => { mensajeEstado.textContent = ""; };
       reconocedor.onerror = (error) => {
-        // Sin https el navegador bloquea el microfono (pasa al abrir desde otro dispositivo)
         mensajeEstado.textContent = error.error === "not-allowed"
           ? " El microfono necesita https o localhost. Escribe tu pregunta."
           : " Microfono: " + error.error;
       };
-      botonHablar.onclick = () => {
-        mensajeEstado.textContent = " Escuchando...";
-        reconocedor.start();
-      };
+      botonHablar.onclick = () => { mensajeEstado.textContent = " Escuchando..."; reconocedor.start(); };
     }
 
     // Texto -> voz: lee la respuesta en voz alta
     function leerEnVoz(texto) {
-      if (!casillaVoz.checked || !texto) return;
+      if (!casillaVoz.checked || !texto || !window.speechSynthesis) return;
       speechSynthesis.cancel();
       speechSynthesis.speak(new SpeechSynthesisUtterance(texto));
     }
+
+    // Al abrir la pagina: si ya habia sesion, va directo al panel
+    if (usuario) abrirPanel();
   </script>
 </body>
 </html>
