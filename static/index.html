@@ -124,7 +124,6 @@
   <section class="pantalla oculto" id="p-registro">
     <h2>registro de usuario</h2>
     <form class="menu" id="f-registro">
-      <label>ID Estudiante (ej. U002) <input name="id_estudiante" required></label>
       <label>Nombre completo <input name="nombre" required></label>
       <label>Correo institucional <input type="email" name="correo" required></label>
       <label>Carrera <input name="carrera" required></label>
@@ -360,10 +359,11 @@
     document.getElementById("f-registro").onsubmit = async (e) => {
       e.preventDefault();
       try {
-        await api("/api/registro", datosDe(e.target));
+        const nuevo = await api("/api/registro", datosDe(e.target));
         e.target.reset();
         ir("inicio");
-        mostrarAviso("m-inicio", "¡Registrado con exito! Ahora puede iniciar sesion.", "ok");
+        mostrarAviso("m-inicio", "¡Registrado con exito! Tu ID es " + nuevo.id_estudiante +
+                     ". Ahora puede iniciar sesion.", "ok");
       } catch (error) { mostrarAviso("m-registro", error.message, "error"); }
     };
 

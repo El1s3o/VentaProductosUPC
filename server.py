@@ -6,7 +6,7 @@ GET  /            -> static/index.html: los menus de la consola (main.py) con bo
 
 API de los menus (usa los mismos services que la consola):
 POST /api/login              {"correo"}
-POST /api/registro           {"id_estudiante", "nombre", "correo", "carrera"}
+POST /api/registro           {"nombre", "correo", "carrera"}  (el ID se genera solo)
 GET  /api/categoria/{cat}    productos disponibles de la categoria
 GET  /api/producto/{id}      producto disponible por ID
 POST /api/comprar            {"id_estudiante", "id_producto"}
@@ -70,7 +70,6 @@ class LoginIn(BaseModel):
 
 
 class RegistroIn(BaseModel):
-    id_estudiante: str
     nombre: str
     correo: str
     carrera: str
@@ -115,14 +114,12 @@ def login(datos: LoginIn):
 # 2. Registrarse
 @app.post("/api/registro")
 def registro(datos: RegistroIn):
-    campos = [datos.id_estudiante, datos.nombre, datos.correo, datos.carrera]
+    campos = [datos.nombre, datos.correo, datos.carrera]
     if any(not c.strip() for c in campos):
         raise HTTPException(400, "Complete todos los campos.")
-    id_est = datos.id_estudiante.strip().upper()
-    if _existe_usuario(id_est):
-        raise HTTPException(400, f"El ID {id_est} ya esta registrado.")
     if usuario_service.login(datos.correo.strip()) is not None:
         raise HTTPException(400, "Ese correo ya esta registrado.")
+    id_est = usuario_service.siguiente_id()   # el ultimo ID + 1
     u = usuario_service.registrar(id_est, datos.nombre.strip(), datos.correo.strip(), datos.carrera.strip())
     return _usuario(u)
 
