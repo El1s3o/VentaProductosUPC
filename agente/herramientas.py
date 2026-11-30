@@ -1,8 +1,8 @@
 """Herramientas (tools) que el agente puede usar.
 
-Cada función envuelve la lógica que ya existe en service/ y repository/.
-ADK lee el nombre, los tipos y el docstring de cada función para que
-Gemini sepa cuándo y cómo llamarla. Todas devuelven diccionarios simples.
+Cada funcion envuelve la logica que ya existe en service/ y repository/.
+ADK lee el nombre, los tipos y el docstring de cada funcion para que
+Gemini sepa cuando y como llamarla. Todas devuelven diccionarios simples.
 """
 from collections import Counter, defaultdict
 
@@ -66,7 +66,7 @@ def _normalizar_categoria(categoria):
 
 def resumen_mercado() -> dict:
     """Devuelve un resumen general del mercado: cantidad de productos
-    disponibles y vendidos, usuarios registrados, número de transacciones
+    disponibles y vendidos, usuarios registrados, numero de transacciones
     y monto total vendido."""
     productos = producto_repo.obtener_todos()
     transacciones = transaccion_repo.obtener_todos()
@@ -84,14 +84,14 @@ def listar_productos(categoria: str = "", solo_disponibles: bool = True) -> dict
     """Lista productos del mercado.
 
     Args:
-        categoria: Celulares, Libros o Laptops. Vacío para todas.
+        categoria: Celulares, Libros o Laptops. Vacio para todas.
         solo_disponibles: True para mostrar solo los que siguen a la venta.
     """
     productos = producto_repo.obtener_todos()
     if categoria:
         cat = _normalizar_categoria(categoria)
         if cat is None:
-            return {"error": f"Categoría '{categoria}' no existe. Usa: {', '.join(CATEGORIAS)}."}
+            return {"error": f"Categoria '{categoria}' no existe. Usa: {', '.join(CATEGORIAS)}."}
         productos = [p for p in productos if p.categoria == cat]
     if solo_disponibles:
         productos = [p for p in productos if p.disponible]
@@ -99,11 +99,11 @@ def listar_productos(categoria: str = "", solo_disponibles: bool = True) -> dict
 
 
 def buscar_productos(texto: str, precio_maximo: float = 0) -> dict:
-    """Busca productos disponibles cuyo título o descripción contenga el texto.
+    """Busca productos disponibles cuyo titulo o descripcion contenga el texto.
 
     Args:
         texto: palabra o frase a buscar, por ejemplo 'laptop' o 'xiaomi'.
-        precio_maximo: precio máximo en soles. 0 significa sin límite.
+        precio_maximo: precio maximo en soles. 0 significa sin limite.
     """
     t = texto.strip().lower()
     encontrados = []
@@ -158,8 +158,8 @@ def ver_historial(id_usuario: str) -> dict:
 
 
 def ver_transaccion(id_transaccion: str) -> dict:
-    """Devuelve el detalle de una transacción por su ID (por ejemplo T001),
-    con los nombres del comprador y vendedor y el título del producto."""
+    """Devuelve el detalle de una transaccion por su ID (por ejemplo T001),
+    con los nombres del comprador y vendedor y el titulo del producto."""
     for t in transaccion_repo.obtener_todos():
         if t.id_transaccion.lower() == id_transaccion.strip().lower():
             detalle = _transaccion_a_dict(t)
@@ -169,18 +169,18 @@ def ver_transaccion(id_transaccion: str) -> dict:
             detalle["nombre_vendedor"] = nombres.get(t.id_vendedor, "desconocido")
             detalle["titulo_producto"] = titulos.get(t.id_producto, "desconocido")
             return detalle
-    return {"error": f"No existe la transacción {id_transaccion}."}
+    return {"error": f"No existe la transaccion {id_transaccion}."}
 
 
 def sugerir_precio(categoria: str) -> dict:
-    """Da precios de referencia (mínimo, promedio, máximo) de una categoría,
-    según los productos publicados, para ayudar a quien quiere vender."""
+    """Da precios de referencia (minimo, promedio, maximo) de una categoria,
+    segun los productos publicados, para ayudar a quien quiere vender."""
     cat = _normalizar_categoria(categoria)
     if cat is None:
-        return {"error": f"Categoría '{categoria}' no existe. Usa: {', '.join(CATEGORIAS)}."}
+        return {"error": f"Categoria '{categoria}' no existe. Usa: {', '.join(CATEGORIAS)}."}
     precios = [p.precio for p in producto_repo.obtener_todos() if p.categoria == cat]
     if not precios:
-        return {"categoria": cat, "mensaje": "Aún no hay productos en esta categoria para comparar."}
+        return {"categoria": cat, "mensaje": "Aun no hay productos en esta categoria para comparar."}
     return {
         "categoria": cat,
         "cantidad_referencias": len(precios),
@@ -193,14 +193,14 @@ def sugerir_precio(categoria: str) -> dict:
 # graficos 
 
 def generar_grafico(metrica: str, tipo: str = "bar") -> dict:
-    """Genera los datos de un gráfico que la interfaz web dibuja.
+    """Genera los datos de un grafico que la interfaz web dibuja.
 
     Args:
-        metrica: una de 'ventas_por_categoria' (soles vendidos por categoría),
-            'productos_por_categoria' (productos disponibles por categoría),
+        metrica: una de 'ventas_por_categoria' (soles vendidos por categoria),
+            'productos_por_categoria' (productos disponibles por categoria),
             'ventas_por_mes' (soles vendidos por mes) o
             'ventas_por_vendedor' (soles vendidos por cada vendedor).
-        tipo: 'bar' para barras, 'pie' para torta o 'line' para líneas.
+        tipo: 'bar' para barras, 'pie' para torta o 'line' para lineas.
     """
     if tipo not in ("bar", "pie", "line", "doughnut"):
         tipo = "bar"
@@ -210,11 +210,11 @@ def generar_grafico(metrica: str, tipo: str = "bar") -> dict:
     valores = defaultdict(float)
 
     if metrica == "ventas_por_categoria":
-        titulo = "Soles vendidos por categoría"
+        titulo = "Soles vendidos por categoria"
         for t in transacciones:
             valores[categoria_de.get(t.id_producto, "Otros")] += t.monto
     elif metrica == "productos_por_categoria":
-        titulo = "Productos disponibles por categoría"
+        titulo = "Productos disponibles por categoria"
         valores.update(Counter(p.categoria for p in productos if p.disponible))
     elif metrica == "ventas_por_mes":
         titulo = "Soles vendidos por mes"
@@ -226,10 +226,10 @@ def generar_grafico(metrica: str, tipo: str = "bar") -> dict:
         for t in transacciones:
             valores[nombres.get(t.id_vendedor, t.id_vendedor)] += t.monto
     else:
-        return {"error": "Métrica no válida. Usa ventas_por_categoria, productos_por_categoria, ventas_por_mes o ventas_por_vendedor."}
+        return {"error": "Metrica no valida. Usa ventas_por_categoria, productos_por_categoria, ventas_por_mes o ventas_por_vendedor."}
 
     datos = {"titulo": titulo, "tipo": tipo, "etiquetas": list(valores.keys()), "valores": list(valores.values())}
-    # La clave "grafico" es la señal para que el servidor lo envíe a la interfaz.
+    # La clave "grafico" es la senal para que el servidor lo envie a la interfaz.
     return {"grafico": datos, "resumen": dict(valores)}
 
 
@@ -238,13 +238,13 @@ def generar_grafico(metrica: str, tipo: str = "bar") -> dict:
 def publicar_producto(id_vendedor: str, titulo: str, descripcion: str, precio: float,
                       categoria: str) -> dict:
     """Publica un producto a la venta.
-    Ejemplo: id_vendedor 'U001', titulo 'Cálculo I', descripcion 'Usado',
+    Ejemplo: id_vendedor 'U001', titulo 'Calculo I', descripcion 'Usado',
     precio 40, categoria 'Libros'.
 
     Args:
         id_vendedor: ID del estudiante que vende (obtenlo con buscar_usuario).
-        titulo: nombre corto del artículo.
-        descripcion: estado y detalles del artículo.
+        titulo: nombre corto del articulo.
+        descripcion: estado y detalles del articulo.
         precio: precio en soles, mayor que 0.
         categoria: Celulares, Libros o Laptops.
     """
@@ -253,7 +253,7 @@ def publicar_producto(id_vendedor: str, titulo: str, descripcion: str, precio: f
         return {"error": f"No existe el usuario {id_vendedor}."}
     cat = _normalizar_categoria(categoria)
     if cat is None:
-        return {"error": f"Categoría '{categoria}' no existe. Usa: {', '.join(CATEGORIAS)}."}
+        return {"error": f"Categoria '{categoria}' no existe. Usa: {', '.join(CATEGORIAS)}."}
     if precio <= 0:
         return {"error": "El precio debe ser mayor que 0."}
     nuevo = producto_service.publicar_producto(titulo, descripcion, precio, cat, uid)
@@ -261,7 +261,7 @@ def publicar_producto(id_vendedor: str, titulo: str, descripcion: str, precio: f
 
 
 def comprar_producto(id_comprador: str, id_producto: str) -> dict:
-    """Registra la compra de un producto disponible y crea la transacción.
+    """Registra la compra de un producto disponible y crea la transaccion.
     Ejemplo: id_comprador 'U002', id_producto 'P003'."""
     uid = id_comprador.strip().upper()
     if not any(u.id_estudiante == uid for u in usuario_repo.obtener_todos()):

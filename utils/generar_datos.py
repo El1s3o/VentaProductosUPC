@@ -4,10 +4,10 @@ Agrega a los CSV:
   - 50 usuarios nuevos      (U004 ... U053)
   - 50 productos nuevos     (P004 ... P053)
   - transacciones coherentes: cada producto vendido tiene exactamente una
-    transacción, el comprador nunca es el vendedor y el monto es el precio.
+    transaccion, el comprador nunca es el vendedor y el monto es el precio.
 
 Conserva los 3 registros originales de cada CSV (copia en datos/originales/).
-Siempre genera lo mismo (semilla fija), así que se puede volver a ejecutar:
+Siempre genera lo mismo (semilla fija), asi que se puede volver a ejecutar:
 
     .venv\\Scripts\\python.exe utils\\generar_datos.py
 """
@@ -21,13 +21,13 @@ DATOS = os.path.join(RAIZ, "datos")
 ORIGINALES = os.path.join(DATOS, "originales")
 random.seed(2026)
 
-NOMBRES = ["Lucía", "Mateo", "Valeria", "Diego", "Camila", "Sebastián", "Daniela", "Andrés",
-           "Fernanda", "Joaquín", "Mariana", "Rodrigo", "Ximena", "Gabriel", "Alejandra",
-           "Nicolás", "Sofía", "Renato", "Paula", "Thiago", "Ariana", "Bruno", "Isabella",
+NOMBRES = ["Lucia", "Mateo", "Valeria", "Diego", "Camila", "Sebastian", "Daniela", "Andres",
+           "Fernanda", "Joaquin", "Mariana", "Rodrigo", "Ximena", "Gabriel", "Alejandra",
+           "Nicolas", "Sofia", "Renato", "Paula", "Thiago", "Ariana", "Bruno", "Isabella",
            "Santiago", "Antonella", "Gonzalo", "Micaela", "Piero", "Brenda", "Kevin"]
-APELLIDOS = ["Quispe", "Flores", "Huamán", "Rojas", "Mendoza", "Torres", "Vargas", "Castillo",
-             "Ramírez", "Chávez", "Gutiérrez", "Paredes", "Salazar", "Cárdenas", "Rivera",
-             "Espinoza", "Vásquez", "Morales", "Silva", "Herrera", "Medina", "Aguilar"]
+APELLIDOS = ["Quispe", "Flores", "Huaman", "Rojas", "Mendoza", "Torres", "Vargas", "Castillo",
+             "Ramirez", "Chavez", "Gutierrez", "Paredes", "Salazar", "Cardenas", "Rivera",
+             "Espinoza", "Vasquez", "Morales", "Silva", "Herrera", "Medina", "Aguilar"]
 CARRERAS = ["Ingenieria de Sistemas", "Ciencias de la Computacion", "Ingenieria de Software",
             "Medicina", "Derecho", "Administracion", "Arquitectura", "Psicologia",
             "Ingenieria Civil", "Comunicaciones", "Economia", "Ingenieria Industrial"]
@@ -40,11 +40,11 @@ CATALOGO = {
         "precio": (300, 2200),
     },
     "Libros": {
-        "titulos": ["Cálculo de una variable - Stewart", "Física Universitaria - Sears Zemansky",
-                    "Introducción a los algoritmos - Cormen", "Anatomía de Gray", "Clean Code - Robert Martin",
-                    "Química General - Chang", "Principios de Economía - Mankiw", "Álgebra Lineal - Grossman",
-                    "Fundamentos de Marketing - Kotler", "Cien años de soledad - García Márquez",
-                    "Derecho Constitucional - Rubio", "Psicología del desarrollo - Papalia"],
+        "titulos": ["Calculo de una variable - Stewart", "Fisica Universitaria - Sears Zemansky",
+                    "Introduccion a los algoritmos - Cormen", "Anatomia de Gray", "Clean Code - Robert Martin",
+                    "Quimica General - Chang", "Principios de Economia - Mankiw", "Algebra Lineal - Grossman",
+                    "Fundamentos de Marketing - Kotler", "Cien anos de soledad - Garcia Marquez",
+                    "Derecho Constitucional - Rubio", "Psicologia del desarrollo - Papalia"],
         "precio": (25, 260),
     },
     "Laptops": {
@@ -54,9 +54,9 @@ CATALOGO = {
         "precio": (1200, 6500),
     },
 }
-ESTADOS = ["Usado en buen estado", "Usado como nuevo", "Poco uso, con caja", "Con detalles estéticos menores",
-           "Funciona perfecto", "Usado, con cargador original", "Subrayado a lápiz en algunas páginas",
-           "Batería al 90%", "Sin rayones, con funda"]
+ESTADOS = ["Usado en buen estado", "Usado como nuevo", "Poco uso, con caja", "Con detalles esteticos menores",
+           "Funciona perfecto", "Usado, con cargador original", "Subrayado a lapiz en algunas paginas",
+           "Bateria al 90%", "Sin rayones, con funda"]
 
 PORCENTAJE_VENDIDOS = 0.5   # la mitad de los productos nuevos queda vendida
 
@@ -79,7 +79,7 @@ def main():
     campos_p, productos = leer("productos.csv")
     campos_t, transacciones = leer("transacciones.csv")
 
-    # Corrige el dato original incoherente: P001 se vendió en T001 pero seguía disponible.
+    # Corrige el dato original incoherente: P001 se vendio en T001 pero seguia disponible.
     vendidos_originales = {t["id_producto"] for t in transacciones}
     for p in productos:
         if p["id_producto"] in vendidos_originales:
@@ -104,7 +104,7 @@ def main():
         categoria = random.choice(list(CATALOGO))
         info = CATALOGO[categoria]
         minimo, maximo = info["precio"]
-        precio = round(random.uniform(minimo, maximo) / 5) * 5      # múltiplos de 5
+        precio = round(random.uniform(minimo, maximo) / 5) * 5      # multiplos de 5
         p = {"id_producto": f"P{i:03d}", "titulo": random.choice(info["titulos"]),
              "descripcion": random.choice(ESTADOS), "precio": f"{float(precio)}",
              "categoria": categoria, "id_vendedor": random.choice(ids_usuarios), "disponible": "True"}

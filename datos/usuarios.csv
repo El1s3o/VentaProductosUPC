@@ -2,53 +2,53 @@ id_estudiante,nombre,correo_institucional,carrera
 U001,Juan Perez,u202310100@upc.edu.pe,Ingenieria de Sistemas
 U002,Carlos Javier Perez,u202564775@upc.edu.pe,Medicina
 U003,Eliseo Aragon Peralta,u202614373@upc.edu.pe,Ciencias de la Computacion
-U004,Diego Gutiérrez Vásquez,u202039266@upc.edu.pe,Comunicaciones
-U005,Thiago Morales Cárdenas,u202686876@upc.edu.pe,Psicologia
-U006,Andrés Quispe Herrera,u202024514@upc.edu.pe,Derecho
+U004,Diego Gutierrez Vasquez,u202039266@upc.edu.pe,Comunicaciones
+U005,Thiago Morales Cardenas,u202686876@upc.edu.pe,Psicologia
+U006,Andres Quispe Herrera,u202024514@upc.edu.pe,Derecho
 U007,Micaela Rojas Rivera,u201999807@upc.edu.pe,Psicologia
-U008,Bruno Gutiérrez Vargas,u202542966@upc.edu.pe,Administracion
+U008,Bruno Gutierrez Vargas,u202542966@upc.edu.pe,Administracion
 U009,Kevin Paredes Salazar,u202054616@upc.edu.pe,Ciencias de la Computacion
-U010,Renato Morales Chávez,u202369958@upc.edu.pe,Ingenieria de Software
+U010,Renato Morales Chavez,u202369958@upc.edu.pe,Ingenieria de Software
 U011,Brenda Medina Silva,u202313242@upc.edu.pe,Ingenieria Industrial
 U012,Rodrigo Paredes Rivera,u202521886@upc.edu.pe,Arquitectura
 U013,Brenda Silva Morales,u202625263@upc.edu.pe,Arquitectura
-U014,Sofía Herrera Espinoza,u202578767@upc.edu.pe,Derecho
-U015,Piero Cárdenas Silva,u202677233@upc.edu.pe,Ingenieria Civil
+U014,Sofia Herrera Espinoza,u202578767@upc.edu.pe,Derecho
+U015,Piero Cardenas Silva,u202677233@upc.edu.pe,Ingenieria Civil
 U016,Gonzalo Quispe Silva,u202226908@upc.edu.pe,Ingenieria de Sistemas
-U017,Isabella Vásquez Aguilar,u202091567@upc.edu.pe,Arquitectura
-U018,Nicolás Mendoza Espinoza,u202225992@upc.edu.pe,Economia
+U017,Isabella Vasquez Aguilar,u202091567@upc.edu.pe,Arquitectura
+U018,Nicolas Mendoza Espinoza,u202225992@upc.edu.pe,Economia
 U019,Isabella Rivera Aguilar,u202681517@upc.edu.pe,Derecho
 U020,Renato Salazar Aguilar,u202381846@upc.edu.pe,Economia
-U021,Sofía Espinoza Salazar,u202536546@upc.edu.pe,Derecho
-U022,Micaela Ramírez Quispe,u201929640@upc.edu.pe,Economia
+U021,Sofia Espinoza Salazar,u202536546@upc.edu.pe,Derecho
+U022,Micaela Ramirez Quispe,u201929640@upc.edu.pe,Economia
 U023,Brenda Herrera Rivera,u202657177@upc.edu.pe,Medicina
 U024,Fernanda Espinoza Rivera,u202666915@upc.edu.pe,Ingenieria Civil
-U025,Bruno Flores Chávez,u202469985@upc.edu.pe,Ciencias de la Computacion
-U026,Alejandra Vásquez Ramírez,u202633992@upc.edu.pe,Arquitectura
-U027,Micaela Espinoza Huamán,u202375329@upc.edu.pe,Administracion
-U028,Diego Vargas Cárdenas,u202168903@upc.edu.pe,Ingenieria de Sistemas
+U025,Bruno Flores Chavez,u202469985@upc.edu.pe,Ciencias de la Computacion
+U026,Alejandra Vasquez Ramirez,u202633992@upc.edu.pe,Arquitectura
+U027,Micaela Espinoza Huaman,u202375329@upc.edu.pe,Administracion
+U028,Diego Vargas Cardenas,u202168903@upc.edu.pe,Ingenieria de Sistemas
 U029,Valeria Quispe Rivera,u202089971@upc.edu.pe,Medicina
-U030,Andrés Rojas Herrera,u201981624@upc.edu.pe,Derecho
+U030,Andres Rojas Herrera,u201981624@upc.edu.pe,Derecho
 U031,Bruno Medina Paredes,u202110672@upc.edu.pe,Administracion
 U032,Bruno Silva Silva,u202627676@upc.edu.pe,Ingenieria Civil
-U033,Andrés Espinoza Silva,u202188398@upc.edu.pe,Ingenieria Industrial
-U034,Sofía Chávez Huamán,u202597628@upc.edu.pe,Ingenieria de Software
+U033,Andres Espinoza Silva,u202188398@upc.edu.pe,Ingenieria Industrial
+U034,Sofia Chavez Huaman,u202597628@upc.edu.pe,Ingenieria de Software
 U035,Kevin Mendoza Silva,u202376545@upc.edu.pe,Arquitectura
-U036,Ximena Mendoza Vásquez,u202259283@upc.edu.pe,Ingenieria de Sistemas
-U037,Diego Salazar Huamán,u201955484@upc.edu.pe,Economia
+U036,Ximena Mendoza Vasquez,u202259283@upc.edu.pe,Ingenieria de Sistemas
+U037,Diego Salazar Huaman,u201955484@upc.edu.pe,Economia
 U038,Rodrigo Quispe Quispe,u202652960@upc.edu.pe,Economia
-U039,Joaquín Rivera Gutiérrez,u202075217@upc.edu.pe,Psicologia
+U039,Joaquin Rivera Gutierrez,u202075217@upc.edu.pe,Psicologia
 U040,Paula Herrera Torres,u202187497@upc.edu.pe,Ingenieria Civil
-U041,Daniela Cárdenas Herrera,u202470138@upc.edu.pe,Comunicaciones
-U042,Andrés Aguilar Huamán,u202514476@upc.edu.pe,Medicina
+U041,Daniela Cardenas Herrera,u202470138@upc.edu.pe,Comunicaciones
+U042,Andres Aguilar Huaman,u202514476@upc.edu.pe,Medicina
 U043,Ariana Torres Flores,u201969221@upc.edu.pe,Economia
 U044,Daniela Espinoza Aguilar,u201926926@upc.edu.pe,Economia
-U045,Sofía Vargas Vásquez,u202131022@upc.edu.pe,Economia
+U045,Sofia Vargas Vasquez,u202131022@upc.edu.pe,Economia
 U046,Piero Torres Salazar,u202365752@upc.edu.pe,Ingenieria Civil
-U047,Gabriel Huamán Salazar,u202334536@upc.edu.pe,Administracion
-U048,Sebastián Ramírez Rivera,u202664491@upc.edu.pe,Derecho
-U049,Alejandra Torres Gutiérrez,u202668272@upc.edu.pe,Ciencias de la Computacion
-U050,Sofía Vásquez Ramírez,u202038092@upc.edu.pe,Medicina
-U051,Lucía Huamán Rivera,u202463477@upc.edu.pe,Ingenieria Civil
+U047,Gabriel Huaman Salazar,u202334536@upc.edu.pe,Administracion
+U048,Sebastian Ramirez Rivera,u202664491@upc.edu.pe,Derecho
+U049,Alejandra Torres Gutierrez,u202668272@upc.edu.pe,Ciencias de la Computacion
+U050,Sofia Vasquez Ramirez,u202038092@upc.edu.pe,Medicina
+U051,Lucia Huaman Rivera,u202463477@upc.edu.pe,Ingenieria Civil
 U052,Gonzalo Aguilar Torres,u201956130@upc.edu.pe,Ingenieria de Software
 U053,Rodrigo Morales Aguilar,u202224377@upc.edu.pe,Comunicaciones

@@ -9,7 +9,7 @@
     * { box-sizing: border-box; }
     body { font-family: system-ui, sans-serif; max-width: 1000px; margin: 0 auto; padding: 16px; }
 
-    /* Título con el autor al lado, en letra muy pequeña */
+    /* Titulo con el autor al lado, en letra muy pequena */
     .encabezado { display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 12px; margin-bottom: 12px; }
     .encabezado h2 { margin: 0; font-size: clamp(20px, 5vw, 28px); }
     .autor { color: #666; font-size: 10px; }
@@ -35,7 +35,7 @@
       .contenedor { grid-template-columns: 1fr; }
       #chat { height: 50vh; }
     }
-    /* Celular pequeño: los botones se reparten el ancho */
+    /* Celular pequeno: los botones se reparten el ancho */
     @media (max-width: 480px) {
       body { padding: 10px; }
       form button { flex: 1; }
@@ -63,28 +63,28 @@
   </div>
 
   <script>
-    // ===== HAMP EXPLICA: LO ÚNICO QUE CAMBIA ENTRE PROYECTOS =====
+    // ===== HAMP EXPLICA: LO UNICO QUE CAMBIA ENTRE PROYECTOS =====
     const TITULO = "Agente del Mercado Universitario";
     const PREGUNTAS = {
       "Consultas": [
-        "¿Cuántos productos están disponibles?",
+        "¿Cuantos productos estan disponibles?",
         "Busca a Juan.",
-        "¿Cuánto se ha vendido en total?",
-        "¿Qué compras y ventas tiene Carlos Javier Perez?",
-        "Dame el detalle de la transacción T001."
+        "¿Cuanto se ha vendido en total?",
+        "¿Que compras y ventas tiene Carlos Javier Perez?",
+        "Dame el detalle de la transaccion T001."
       ],
-      "Gráficos": [
-        "Grafica los soles vendidos por categoría.",
-        "Hazme un gráfico de torta de los productos disponibles por categoría."
+      "Graficos": [
+        "Grafica los soles vendidos por categoria.",
+        "Hazme un grafico de torta de los productos disponibles por categoria."
       ],
       "Registros": [
-        "Juan Perez quiere publicar un libro de Cálculo I usado a 40 soles.",
+        "Juan Perez quiere publicar un libro de Calculo I usado a 40 soles.",
         "Carlos Javier Perez quiere comprar el producto P003."
       ]
     };
-    // Cada pestaña del navegador tiene su propia conversación con el agente.
+    // Cada pestana del navegador tiene su propia conversacion con el agente.
     // crypto.randomUUID solo existe en https o localhost; desde otro dispositivo
-    // (http://IP-de-la-PC:8000) no existe, por eso se usa un número al azar.
+    // (http://IP-de-la-PC:8000) no existe, por eso se usa un numero al azar.
     const SESION = (window.crypto && crypto.randomUUID)
       ? crypto.randomUUID()
       : Date.now() + "-" + Math.random().toString(16).slice(2);
@@ -101,7 +101,7 @@
     document.title = TITULO;
     document.getElementById("titulo").textContent = TITULO;
 
-    // Leyenda: una lista de botones; al pulsar uno se envía la pregunta
+    // Leyenda: una lista de botones; al pulsar uno se envia la pregunta
     leyenda.innerHTML = "<h3>Preguntas para probar</h3>";
     for (const grupo in PREGUNTAS) {
       const subtitulo = document.createElement("h4");
@@ -128,7 +128,7 @@
       return mensaje;
     }
 
-    // Dibuja un gráfico con Chart.js
+    // Dibuja un grafico con Chart.js
     function dibujarGrafico(grafico) {
       const lienzo = document.createElement("canvas");
       lienzo.style.maxHeight = "280px";
@@ -141,7 +141,7 @@
       cajaChat.scrollTop = cajaChat.scrollHeight;
     }
 
-    // Envía la pregunta al servidor (POST /chat) y muestra la respuesta
+    // Envia la pregunta al servidor (POST /chat) y muestra la respuesta
     async function enviar(texto) {
       texto = texto.trim();
       if (!texto) return;
@@ -181,10 +181,10 @@
       reconocedor.onresult = (resultado) => enviar(resultado.results[0][0].transcript);
       reconocedor.onend = () => { mensajeEstado.textContent = ""; };
       reconocedor.onerror = (error) => {
-        // Sin https el navegador bloquea el micrófono (pasa al abrir desde otro dispositivo)
+        // Sin https el navegador bloquea el microfono (pasa al abrir desde otro dispositivo)
         mensajeEstado.textContent = error.error === "not-allowed"
-          ? " El micrófono necesita https o localhost. Escribe tu pregunta."
-          : " Micrófono: " + error.error;
+          ? " El microfono necesita https o localhost. Escribe tu pregunta."
+          : " Microfono: " + error.error;
       };
       botonHablar.onclick = () => {
         mensajeEstado.textContent = " Escuchando...";

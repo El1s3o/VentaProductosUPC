@@ -1,7 +1,7 @@
 import csv
 import os
 
-# Carpeta donde están todos los CSV: <raíz del proyecto>/datos
+# Carpeta donde estan todos los CSV: <raiz del proyecto>/datos
 RAIZ = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 CARPETA_DATOS = os.path.join(RAIZ, "datos")
 

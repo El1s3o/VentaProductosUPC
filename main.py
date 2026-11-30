@@ -9,31 +9,31 @@ transaccion_service = TransaccionService()
 def ver_detalles_y_comprar(producto, usuario_actual):
     print("\n--- DETALLES DEL PRODUCTO ---")
     print("ID:", producto.id_producto)
-    print("Título:", producto.titulo)
-    print("Descripción:", producto.descripcion)
+    print("Titulo:", producto.titulo)
+    print("Descripcion:", producto.descripcion)
     print("Precio: S/.", producto.precio)
-    print("Categoría:", producto.categoria)
+    print("Categoria:", producto.categoria)
     print("ID Vendedor:", producto.id_vendedor)
     print("-----------------------------")
     print("1. Comprar")
     print("2. Regresar")
-    op = input("Seleccione opción: ")
+    op = input("Seleccione opcion: ")
     if op == "1":
         if producto.id_vendedor == usuario_actual.id_estudiante:
             print("No puedes comprar tu propio producto.")
         else:
             producto_service.marcar_vendido(producto)
             transaccion_service.crear_transaccion(usuario_actual.id_estudiante, producto.id_vendedor, producto.id_producto, producto.precio)
-            print("¡Compra realizada con éxito!")
+            print("¡Compra realizada con exito!")
 
 def menu_categorias(usuario_actual):
     while True:
-        print("\n--- CATEGORÍAS ---")
+        print("\n--- CATEGORIAS ---")
         print("1. Celulares")
         print("2. Libros")
         print("3. Laptops")
         print("4. Regresar")
-        op = input("Seleccione una categoría: ")
+        op = input("Seleccione una categoria: ")
         
         cat = ""
         if op == "1":
@@ -45,18 +45,18 @@ def menu_categorias(usuario_actual):
         elif op == "4":
             break
         else:
-            print("Opción inválida.")
+            print("Opcion invalida.")
             continue
 
         prods = producto_service.listar_por_categoria(cat)
         if len(prods) == 0:
-            print("No hay artículos disponibles en esta categoría.")
+            print("No hay articulos disponibles en esta categoria.")
         else:
-            print("\nArtículos en " + cat + ":")
+            print("\nArticulos en " + cat + ":")
             for i in range(len(prods)):
                 print(str(i + 1) + ". " + prods[i].titulo + " - S/." + str(prods[i].precio))
             
-            p_op = input("Seleccione el número del artículo (o 0 para regresar): ")
+            p_op = input("Seleccione el numero del articulo (o 0 para regresar): ")
             if p_op.isdigit():
                 num = int(p_op)
                 if 1 <= num <= len(prods):
@@ -64,15 +64,15 @@ def menu_categorias(usuario_actual):
 
 def menu_comprar(usuario_actual):
     while True:
-        print("\n--- MENÚ COMPRAR ---")
-        print("1. Categorías")
-        print("2. Búsqueda por ID")
+        print("\n--- MENU COMPRAR ---")
+        print("1. Categorias")
+        print("2. Busqueda por ID")
         print("3. Regresar")
-        op = input("Seleccione opción: ")
+        op = input("Seleccione opcion: ")
         if op == "1":
             menu_categorias(usuario_actual)
         elif op == "2":
-            id_p = input("Ingrese el ID del artículo (ingrese 1 para regresar): ")
+            id_p = input("Ingrese el ID del articulo (ingrese 1 para regresar): ")
             if id_p == "1":
                 continue
             prod = producto_service.buscar_por_id(id_p)
@@ -84,12 +84,12 @@ def menu_comprar(usuario_actual):
             break
 
 def menu_vender(usuario_actual):
-    print("\n--- PUBLICAR ARTÍCULO ---")
-    titulo = input("Título del artículo: ")
-    descripcion = input("Descripción: ")
+    print("\n--- PUBLICAR ARTICULO ---")
+    titulo = input("Titulo del articulo: ")
+    descripcion = input("Descripcion: ")
     precio = input("Precio: ")
-    print("Categorías disponibles: 1. Celulares | 2. Libros | 3. Laptops")
-    c_op = input("Seleccione categoría (1-3): ")
+    print("Categorias disponibles: 1. Celulares | 2. Libros | 3. Laptops")
+    c_op = input("Seleccione categoria (1-3): ")
     
     categoria = "Otros"
     if c_op == "1":
@@ -101,10 +101,10 @@ def menu_vender(usuario_actual):
 
     print("\n1. Publicar")
     print("2. Regresar")
-    op = input("Seleccione opción: ")
+    op = input("Seleccione opcion: ")
     if op == "1":
         producto_service.publicar_producto(titulo, descripcion, precio, categoria, usuario_actual.id_estudiante)
-        print("¡Artículo publicado correctamente!")
+        print("¡Articulo publicado correctamente!")
 
 def menu_historial(usuario_actual):
     print("\n--- HISTORIAL DE TRANSACCIONES ---")
@@ -114,10 +114,10 @@ def menu_historial(usuario_actual):
     else:
         for t in historial:
             tipo = "COMPRA" if t.id_comprador == usuario_actual.id_estudiante else "VENTA"
-            print("ID Transacción: " + t.id_transaccion + " | Tipo: " + tipo + " | Producto: " + t.id_producto + " | Fecha: " + t.fecha + " | Monto: S/." + str(t.monto))
+            print("ID Transaccion: " + t.id_transaccion + " | Tipo: " + tipo + " | Producto: " + t.id_producto + " | Fecha: " + t.fecha + " | Monto: S/." + str(t.monto))
     
     print("\n1. Regresar")
-    input("Seleccione opción: ")
+    input("Seleccione opcion: ")
 
 def menu_usuario(usuario_actual):
     while True:
@@ -125,8 +125,8 @@ def menu_usuario(usuario_actual):
         print("1. Comprar")
         print("2. Vender")
         print("3. Historial")
-        print("4. Cerrar Sesión")
-        op = input("Seleccione opción: ")
+        print("4. Cerrar Sesion")
+        op = input("Seleccione opcion: ")
         if op == "1":
             menu_comprar(usuario_actual)
         elif op == "2":
@@ -139,17 +139,17 @@ def menu_usuario(usuario_actual):
 def main():
     while True:
         print("\n=== MERCADO UNIVERSITARIO - SEGUNDA MANO ===")
-        print("1. Iniciar sesión")
+        print("1. Iniciar sesion")
         print("2. Registrarse")
         print("3. Salir")
-        op = input("Seleccione opción: ")
+        op = input("Seleccione opcion: ")
 
         if op == "1":
             while True:
                 correo = input("Ingrese su correo institucional: ")
                 user = usuario_service.login(correo)
                 if user is not None:
-                    print("¡Inicio de sesión exitoso!")
+                    print("¡Inicio de sesion exitoso!")
                     menu_usuario(user)
                     break
                 else:
@@ -161,7 +161,7 @@ def main():
             correo = input("Ingrese Correo Institucional: ")
             car = input("Ingrese Carrera: ")
             usuario_service.registrar(id_est, nom, correo, car)
-            print("¡Registrado con éxito! Ahora puede iniciar sesión.")
+            print("¡Registrado con exito! Ahora puede iniciar sesion.")
         elif op == "3":
             print("Saliendo del programa...")
             break
