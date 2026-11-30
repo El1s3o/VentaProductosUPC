@@ -43,7 +43,7 @@ CATALOGO = {
         "titulos": ["Calculo de una variable - Stewart", "Fisica Universitaria - Sears Zemansky",
                     "Introduccion a los algoritmos - Cormen", "Anatomia de Gray", "Clean Code - Robert Martin",
                     "Quimica General - Chang", "Principios de Economia - Mankiw", "Algebra Lineal - Grossman",
-                    "Fundamentos de Marketing - Kotler", "Cien anos de soledad - Garcia Marquez",
+                    "Fundamentos de Marketing - Kotler", "Cien anios de soledad - Garcia Marquez",
                     "Derecho Constitucional - Rubio", "Psicologia del desarrollo - Papalia"],
         "precio": (25, 260),
     },
