@@ -1,8 +1,8 @@
-from utils.csv_utils import leer_csv, escribir_csv
+from utils.csv_utils import leer_csv, escribir_csv, ruta_datos
 from modelo.transaccion import Transaccion
 
 class TransaccionRepository:
-    def __init__(self, ruta="transacciones.csv"):
+    def __init__(self, ruta=ruta_datos("transacciones.csv")):
         self.ruta = ruta
         self.campos = ["id_transaccion", "id_comprador", "id_vendedor", "id_producto", "fecha", "monto"]
 

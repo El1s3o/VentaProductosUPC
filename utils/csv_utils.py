@@ -1,4 +1,15 @@
 import csv
+import os
+
+# Carpeta donde están todos los CSV: <raíz del proyecto>/datos
+RAIZ = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+CARPETA_DATOS = os.path.join(RAIZ, "datos")
+
+
+def ruta_datos(nombre):
+    """Devuelve la ruta completa de un CSV dentro de la carpeta datos/."""
+    return os.path.join(CARPETA_DATOS, nombre)
+
 
 def leer_csv(ruta):
     datos = []

@@ -6,7 +6,7 @@ Agrega a los CSV:
   - transacciones coherentes: cada producto vendido tiene exactamente una
     transacción, el comprador nunca es el vendedor y el monto es el precio.
 
-Conserva los 3 registros originales de cada CSV (copia en datos_originales/).
+Conserva los 3 registros originales de cada CSV (copia en datos/originales/).
 Siempre genera lo mismo (semilla fija), así que se puede volver a ejecutar:
 
     .venv\\Scripts\\python.exe utils\\generar_datos.py
@@ -17,7 +17,8 @@ import random
 from datetime import date, timedelta
 
 RAIZ = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-ORIGINALES = os.path.join(RAIZ, "datos_originales")
+DATOS = os.path.join(RAIZ, "datos")
+ORIGINALES = os.path.join(DATOS, "originales")
 random.seed(2026)
 
 NOMBRES = ["Lucía", "Mateo", "Valeria", "Diego", "Camila", "Sebastián", "Daniela", "Andrés",
@@ -67,7 +68,7 @@ def leer(nombre):
 
 
 def escribir(nombre, campos, filas):
-    with open(os.path.join(RAIZ, nombre), "w", newline="", encoding="utf-8") as f:
+    with open(os.path.join(DATOS, nombre), "w", newline="", encoding="utf-8") as f:
         w = csv.DictWriter(f, fieldnames=campos)
         w.writeheader()
         w.writerows(filas)

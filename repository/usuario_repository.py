@@ -1,8 +1,8 @@
-from utils.csv_utils import leer_csv, escribir_csv
+from utils.csv_utils import leer_csv, escribir_csv, ruta_datos
 from modelo.usuario import Usuario
 
 class UsuarioRepository:
-    def __init__(self, ruta="usuarios.csv"):
+    def __init__(self, ruta=ruta_datos("usuarios.csv")):
         self.ruta = ruta
         self.campos = ["id_estudiante", "nombre", "correo_institucional", "carrera"]
 
