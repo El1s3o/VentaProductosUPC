@@ -1,0 +1,54 @@
+id_producto,titulo,descripcion,precio,categoria,id_vendedor,disponible
+P001,Xiaomi Redmi Note 5G,Usado en buen estado 128GB,450.0,Celulares,U001,False
+P002,Mientras agonizo de William Faulkner,Usado como nuevo,100.0,Libros,U002,False
+P003,Laptop Legion 5 pro,Usado como nuevo,7500.0,Laptops,U003,False
+P004,MacBook Pro M1 13,Con detalles estéticos menores,2685.0,Laptops,U037,True
+P005,Derecho Constitucional - Rubio,"Sin rayones, con funda",155.0,Libros,U009,True
+P006,iPhone 12 64GB,Subrayado a lápiz en algunas páginas,1785.0,Celulares,U011,False
+P007,Samsung Galaxy S21,"Poco uso, con caja",1600.0,Celulares,U042,True
+P008,Acer Aspire 5,Funciona perfecto,1765.0,Laptops,U038,False
+P009,Samsung Galaxy S21,"Poco uso, con caja",855.0,Celulares,U017,True
+P010,Principios de Economía - Mankiw,Funciona perfecto,40.0,Libros,U027,False
+P011,Motorola Moto G84,Usado en buen estado,410.0,Celulares,U020,False
+P012,Motorola Edge 30,"Usado, con cargador original",480.0,Celulares,U021,True
+P013,Derecho Constitucional - Rubio,Usado en buen estado,170.0,Libros,U026,True
+P014,Cien años de soledad - García Márquez,Batería al 90%,170.0,Libros,U028,True
+P015,Lenovo Legion 5,"Usado, con cargador original",5855.0,Laptops,U033,False
+P016,MacBook Air M1,Subrayado a lápiz en algunas páginas,6365.0,Laptops,U019,True
+P017,Psicología del desarrollo - Papalia,Subrayado a lápiz en algunas páginas,40.0,Libros,U002,True
+P018,Clean Code - Robert Martin,Usado como nuevo,190.0,Libros,U020,True
+P019,Cálculo de una variable - Stewart,"Sin rayones, con funda",100.0,Libros,U022,False
+P020,Realme 11 Pro,Usado como nuevo,1365.0,Celulares,U011,False
+P021,Lenovo IdeaPad 3 Ryzen 5,"Poco uso, con caja",1850.0,Laptops,U034,True
+P022,Derecho Constitucional - Rubio,Funciona perfecto,165.0,Libros,U002,False
+P023,Química General - Chang,Subrayado a lápiz en algunas páginas,160.0,Libros,U025,False
+P024,Principios de Economía - Mankiw,Con detalles estéticos menores,80.0,Libros,U050,True
+P025,Samsung Galaxy A54,"Sin rayones, con funda",650.0,Celulares,U044,True
+P026,MacBook Air M1,"Poco uso, con caja",3305.0,Laptops,U015,False
+P027,Motorola Edge 30,Batería al 90%,330.0,Celulares,U027,True
+P028,Introducción a los algoritmos - Cormen,Usado como nuevo,250.0,Libros,U012,False
+P029,Asus TUF Gaming F15,Funciona perfecto,1400.0,Laptops,U022,True
+P030,Huawei MateBook D15,"Usado, con cargador original",3960.0,Laptops,U004,True
+P031,Lenovo Legion 5,Con detalles estéticos menores,5655.0,Laptops,U031,False
+P032,iPhone 11 128GB,"Sin rayones, con funda",2145.0,Celulares,U010,True
+P033,Lenovo ThinkPad E14,"Usado, con cargador original",6000.0,Laptops,U051,False
+P034,iPhone 13 128GB,"Usado, con cargador original",1365.0,Celulares,U013,False
+P035,Derecho Constitucional - Rubio,Batería al 90%,110.0,Libros,U036,False
+P036,Derecho Constitucional - Rubio,Funciona perfecto,235.0,Libros,U013,True
+P037,Xiaomi Redmi Note 12,Batería al 90%,1495.0,Celulares,U001,False
+P038,Fundamentos de Marketing - Kotler,Subrayado a lápiz en algunas páginas,215.0,Libros,U051,True
+P039,iPhone 12 64GB,Funciona perfecto,1515.0,Celulares,U024,False
+P040,Asus VivoBook 15,Usado como nuevo,5075.0,Laptops,U002,True
+P041,Huawei MateBook D15,Funciona perfecto,2350.0,Laptops,U037,False
+P042,Honor X8,"Sin rayones, con funda",2115.0,Celulares,U034,True
+P043,Asus TUF Gaming F15,Usado como nuevo,4705.0,Laptops,U006,False
+P044,Samsung Galaxy S21,"Sin rayones, con funda",1690.0,Celulares,U017,False
+P045,Cien años de soledad - García Márquez,Con detalles estéticos menores,35.0,Libros,U011,False
+P046,Clean Code - Robert Martin,"Usado, con cargador original",95.0,Libros,U009,True
+P047,Psicología del desarrollo - Papalia,Usado en buen estado,70.0,Libros,U039,False
+P048,Lenovo ThinkPad E14,"Usado, con cargador original",3745.0,Laptops,U052,True
+P049,Asus TUF Gaming F15,Usado en buen estado,2105.0,Laptops,U012,False
+P050,Introducción a los algoritmos - Cormen,Usado en buen estado,150.0,Libros,U008,False
+P051,Huawei MateBook D15,Usado en buen estado,4740.0,Laptops,U024,True
+P052,Motorola Moto G84,"Sin rayones, con funda",1000.0,Celulares,U010,True
+P053,Asus VivoBook 15,Usado como nuevo,4435.0,Laptops,U021,False

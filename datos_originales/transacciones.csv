@@ -1,0 +1,4 @@
+id_transaccion,id_comprador,id_vendedor,id_producto,fecha,monto
+T001,U002,U001,P001,2026-09-20,450.0
+T002,U003,U002,P002,2026-10-05,100.0
+T003,U002,U003,P003,2026-10-30,7500.0

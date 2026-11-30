@@ -1,0 +1,6 @@
+.venv/
+__pycache__/
+.ipynb_checkpoints/
+# Claves secretas: nunca subirlas a GitHub
+agente/.env
+.env

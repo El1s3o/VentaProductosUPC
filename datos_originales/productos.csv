@@ -1,0 +1,4 @@
+id_producto,titulo,descripcion,precio,categoria,id_vendedor,disponible
+P001,Xiaomi Redmi Note 5G,Usado en buen estado 128GB,450.0,Celulares,U001,True
+P002,Mientras agonizo de William Faulkner,Usado como nuevo,100.0,Libros,U002,False
+P003,Laptop Legion 5 pro,Usado como nuevo,7500.0,Laptops,U003,True
